@@ -9,10 +9,17 @@ load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
 
 if not api_key:
-    st.error("Gemini API Key not found. Please check your .env file.")
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        api_key = None
+
+if not api_key:
+    st.error("Gemini API Key not found. Please check your environment variables or Streamlit Secrets.")
 else:
     client = genai.Client(api_key=api_key)
-    MODEL_NAME = "gemini-3.5-flash-lite"
+
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 # 页面设置
 st.set_page_config(
