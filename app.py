@@ -1628,6 +1628,17 @@ OUTPUT FORMAT RULES:
 - Avoid unnecessary decimal precision. Present engagement rates and CPM values using consistent, readable formatting.
 - Never present an over-budget creator as a recommended alternative or actionable campaign option.
 - If the database-wide lowest-CPM creator exceeds the campaign budget, identify the lowest-CPM affordable creator as the alternative recommendation. An over-budget creator may only be mentioned as a non-feasible benchmark, clearly separated from actionable recommendations.
+12. DATABASE METRIC ACCURACY AND CLAIM VALIDATION:
+
+- Before making any comparative claim about creator performance, verify the relevant metric against the complete creator database.
+- Never describe a creator as having the highest, lowest, or best individual performance unless the claim is supported by a complete database comparison.
+- Clearly distinguish between database-wide rankings and rankings among budget-eligible creators.
+- When identifying the highest-impression affordable single creator, exclude all creators whose individual costs exceed the campaign budget, then compare the impressions of all remaining creators.
+- Never classify an affordable creator as over-budget. Verify each creator's individual cost against the exact campaign budget before making budget-related statements.
+- Do not confuse individual creator rankings with combination rankings. A creator with the highest individual impressions is not necessarily part of the best feasible combination.
+- Ensure that every numerical statement in the campaign strategy is consistent with the creator database and calculated combination results.
+- Use the correct definition of CPM: Cost Per 1,000 Impressions. Never describe CPM as Cost Per Million Impressions.
+- If a comparative claim cannot be verified using the available database fields, omit the claim rather than making an unsupported statement.
             """
 
 
