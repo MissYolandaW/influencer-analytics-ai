@@ -1051,7 +1051,7 @@ elif page == "Creator Database":
         filtered_df[display_columns],
         use_container_width=True,
         hide_index=True,
-        height=420
+        height="auto"
     )
 
 
@@ -1140,9 +1140,11 @@ elif page == "AI Creator Scoring":
     st.subheader("Creator Scoring Results")
 
 
-
+    scoring_display_df = creator_df.copy().reset_index(drop=True)
+    scoring_display_df.index = scoring_display_df.index + 1
+    scoring_display_df.index.name = "Rank"
     edited_df = st.data_editor(
-        creator_df[[
+        scoring_display_df[[
             "Creator",
             "Platform",
             "Followers",
@@ -1254,10 +1256,17 @@ elif page == "AI Creator Scoring":
     # 展示全部达人的综合评分
     st.subheader("Overall Creator Score")
 
+    score_display_df = edited_df[
+        ["Creator", "Overall Score", "Score Level"]
+    ].reset_index(drop=True)
+
+    score_display_df.index = score_display_df.index + 1
+    score_display_df.index.name = "Rank"
+
     st.dataframe(
-        edited_df[["Creator", "Overall Score", "Score Level"]],
+        score_display_df,
         use_container_width=True,
-        hide_index=True
+        hide_index=False
     )
 
 
