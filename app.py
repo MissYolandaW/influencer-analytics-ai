@@ -1639,6 +1639,16 @@ OUTPUT FORMAT RULES:
 - Ensure that every numerical statement in the campaign strategy is consistent with the creator database and calculated combination results.
 - Use the correct definition of CPM: Cost Per 1,000 Impressions. Never describe CPM as Cost Per Million Impressions.
 - If a comparative claim cannot be verified using the available database fields, omit the claim rather than making an unsupported statement.
+13. FINAL RECOMMENDATION OBJECTIVE CONSISTENCY**
+
+- The final primary campaign recommendation must strictly follow the stated campaign objective and its corresponding optimization metric.
+- For Engagement campaigns, prioritize the highest engagement rate when comparing affordable single creators with feasible creator combinations.
+- Always compare the best affordable single-creator option against the best feasible two-creator combination before selecting the final primary plan.
+- If the best single creator has a higher engagement rate than the best combination, select the single creator as the primary recommendation.
+- A creator combination with more total interactions must not automatically be preferred over a single creator with a higher engagement rate.
+- Present a combination with a lower engagement rate as an alternative scale-oriented option when it offers meaningfully higher total interactions.
+- Clearly distinguish between engagement rate optimization and total interaction volume optimization.
+- Never select a primary recommendation based on a secondary metric when it contradicts the campaign's primary optimization objective.
             """
 
 
