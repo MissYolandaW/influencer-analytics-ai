@@ -96,7 +96,7 @@ streamlit run app.py
 ## Project Links
 
 - **GitHub Repository:** https://github.com/MissYolandaW/influencer-analytics-ai
-- **Live Demo:** [Add your Streamlit Community Cloud URL here]
+- **Live Demo:** https://influencer-analytics-ai-xxv2rnddegvdbraqqz6mbc.streamlit.app/?utm_source=chatgpt.com
 
 ## Project Scope
 
