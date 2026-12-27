@@ -6,6 +6,71 @@ import os
 from dotenv import load_dotenv
 from google import genai
 load_dotenv()
+
+# 页面设置
+st.set_page_config(
+    page_title="AI Influencer Analytics",
+    page_icon="📊",
+    layout="wide"
+)
+
+# 统一页面样式
+st.markdown("""
+<style>
+/* 页面整体背景 */
+.stApp {
+    background-color: #F5F7FB;
+}
+
+/* 主内容区域 */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1400px;
+}
+
+/* 页面标题 */
+h1, h2, h3 {
+    color: #183B72;
+    font-weight: 700;
+}
+
+/* 卡片样式 */
+div[data-testid="stMetric"] {
+    background: #FFFFFF !important;
+    border: 1px solid #E5EAF2 !important;
+    padding: 20px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 10px rgba(20, 50, 90, 0.06) !important;
+}
+
+/* 按钮样式 */
+.stButton > button {
+    background-color: #2457A7;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+}
+
+/* 输入框 */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    border-radius: 8px;
+}
+
+/* 数据表格 */
+div[data-testid="stDataFrame"] {
+    border-radius: 10px;
+}
+
+/* 分隔线 */
+hr {
+    border-color: #E5EAF2;
+}
+</style>
+""", unsafe_allow_html=True)
 api_key = os.getenv("GEMINI_API_KEY")
 
 if not api_key:
@@ -21,12 +86,7 @@ else:
 
 MODEL_NAME = "gemini-3.5-flash-lite"
 
-# 页面设置
-st.set_page_config(
-    page_title="AI Influencer Analytics",
-    page_icon="📊",
-    layout="wide"
-)
+
 
 # 模拟达人数据（仅用于 Demo 测试）
 data = {
@@ -308,8 +368,12 @@ df["CPM"] = df["Cost"] / df["Impressions"] * 1000
 # 侧边栏
 st.sidebar.title("Navigation")
 
+st.sidebar.title("InfluenceAI")
+st.sidebar.caption("Creator Marketing Platform")
+st.sidebar.divider()
+
 page = st.sidebar.radio(
-    "Choose a page:",
+    "WORKSPACE",
     [
         "Dashboard",
         "Creator Database",
@@ -320,7 +384,10 @@ page = st.sidebar.radio(
 
 # Dashboard 页面
 if page == "Dashboard":
-
+    st.title("InfluenceAI")
+    st.caption("Creator Intelligence & Campaign Optimization")
+    st.subheader("Marketing Performance Dashboard")
+    st.caption("Demo dataset — all creator data is simulated.")
     dashboard_df = st.session_state.get("creator_data", df).copy()
     # 平台筛选
     st.subheader("Platform Filter")
@@ -577,9 +644,30 @@ if page == "Dashboard":
             y="CPM",
             color="Strategy",
             title="Single Creator vs. Creator Combination",
-            labels={"CPM": "Cost per 1,000 Impressions ($)"}
+            labels={"CPM": "Cost per 1,000 Impressions ($)"},
+            color_discrete_sequence=["#2457A7", "#35A58B"]
         )
-
+        cpm_fig.update_layout(
+            plot_bgcolor="white",
+            paper_bgcolor="white",
+            font=dict(
+                family="Arial",
+                color="#183B72",
+                size=13
+            ),
+            title_font=dict(
+                size=18,
+                color="#183B72"
+            ),
+            xaxis=dict(
+                showgrid=False
+            ),
+            yaxis=dict(
+                showgrid=True,
+                gridcolor="#E5EAF2"
+            ),
+            margin=dict(l=20, r=20, t=60, b=20)
+        )
         st.plotly_chart(cpm_fig, use_container_width=True)
         st.info(
             f"The recommended combination ({best_combination['Creators']}) "
@@ -654,7 +742,8 @@ if page == "Dashboard":
             hide_index=True
         )
 
-    st.title("📊 AI Influencer Analytics")
+    st.title("InfluenceAI")
+    st.caption("Creator Intelligence & Campaign Optimization")
     st.subheader("Marketing Performance Dashboard")
 
     st.caption("Demo dataset — all creator data is simulated.")
@@ -686,9 +775,34 @@ if page == "Dashboard":
         labels={
             "Impressions": "Impressions",
             "Creator": "Influencer"
-        }
+        },
+        color_discrete_sequence=[
+            "#2457A7",
+            "#648BD0",
+            "#8FB3E8"
+        ]
     )
-
+    fig.update_layout(
+        plot_bgcolor="white",
+        paper_bgcolor="white",
+        font=dict(
+            family="Arial",
+            color="#183B72",
+            size=13
+        ),
+        title_font=dict(
+            size=18,
+            color="#183B72"
+        ),
+        xaxis=dict(
+            showgrid=False
+        ),
+        yaxis=dict(
+            showgrid=True,
+            gridcolor="#E5EAF2"
+        ),
+        margin=dict(l=20, r=20, t=60, b=20)
+    )
     st.plotly_chart(fig, use_container_width=True)
 
     # 平台数据对比
@@ -716,9 +830,34 @@ if page == "Dashboard":
         labels={
             "Engagement Rate": "Engagement Rate (%)",
             "Platform": "Social Media Platform"
-        }
+        },
+        color_discrete_sequence=[
+            "#2457A7",
+            "#648BD0",
+            "#8FB3E8"
+        ]
     )
-
+    engagement_fig.update_layout(
+        plot_bgcolor="white",
+        paper_bgcolor="white",
+        font=dict(
+            family="Arial",
+            color="#183B72",
+            size=13
+        ),
+        title_font=dict(
+            size=18,
+            color="#183B72"
+        ),
+        xaxis=dict(
+            showgrid=False
+        ),
+        yaxis=dict(
+            showgrid=True,
+            gridcolor="#E5EAF2"
+        ),
+        margin=dict(l=20, r=20, t=60, b=20)
+    )
     st.plotly_chart(
         engagement_fig,
         use_container_width=True
@@ -745,9 +884,34 @@ if page == "Dashboard":
         labels={
             "CPM": "Cost per 1,000 Impressions ($)",
             "Platform": "Social Media Platform"
-        }
+        },
+        color_discrete_sequence=[
+            "#2457A7",
+            "#648BD0",
+            "#8FB3E8"
+        ]
     )
-
+    cpm_fig.update_layout(
+        plot_bgcolor="white",
+        paper_bgcolor="white",
+        font=dict(
+            family="Arial",
+            color="#183B72",
+            size=13
+        ),
+        title_font=dict(
+            size=18,
+            color="#183B72"
+        ),
+        xaxis=dict(
+            showgrid=False
+        ),
+        yaxis=dict(
+            showgrid=True,
+            gridcolor="#E5EAF2"
+        ),
+        margin=dict(l=20, r=20, t=60, b=20)
+    )
     st.plotly_chart(
         cpm_fig,
         use_container_width=True
@@ -886,7 +1050,8 @@ elif page == "Creator Database":
     st.dataframe(
         filtered_df[display_columns],
         use_container_width=True,
-        hide_index=True
+        hide_index=True,
+        height=420
     )
 
 
@@ -1127,6 +1292,8 @@ elif page == "AI Marketing Copilot":
     # Campaign Information
     st.subheader("Campaign Information")
 
+    st.caption("Set up your campaign details to generate AI-powered recommendations.")
+    
     brand_name = st.text_input(
         "Brand Name",
         placeholder="e.g. Nike"
@@ -1161,7 +1328,8 @@ elif page == "AI Marketing Copilot":
 
     generate_button = st.button(
         "Generate Marketing Strategy",
-        type="primary"
+        type="primary",
+        use_container_width=True
     )
     if generate_button:
 
@@ -1419,6 +1587,38 @@ OUTPUT FORMAT RULES:
    - All creators in the database
    - Creators within the campaign budget
 7. Verify every numerical claim before presenting it.
+8. CREATOR CATEGORY AND PRODUCT ALIGNMENT:
+
+- Evaluate whether each creator's database category is relevant to the promoted product or brand.
+- Explicitly identify potential mismatches between creator categories and campaign products.
+- Do not assume that a creator has professional expertise in a product category without supporting evidence.
+- A category mismatch does not automatically disqualify a creator, but its potential impact must be explained.
+- Distinguish between category relevance and verified audience interest.
+
+9. AUDIENCE MATCHING VALIDATION:
+
+- Only claim that a creator's audience matches the target audience when demographic or audience-interest data is explicitly available.
+- Creator categories and platform types alone are insufficient evidence of audience demographics or interests.
+- Clearly distinguish verified audience fit from potential content relevance.
+- If audience data is unavailable, explicitly mention that audience alignment cannot be verified.
+
+10. CONTENT RECOMMENDATION ACCURACY:
+
+- Content recommendations must distinguish between verified creator capabilities and proposed campaign ideas.
+- Do not assume that creators have previous experience in running, fitness, product reviews, or other specific content formats unless supported by database information.
+- Present creative formats as suggestions for the campaign, not as established creator expertise.
+- Ensure that content ideas are relevant to the promoted product and campaign objective.
+11. ALTERNATIVE OPTION VALIDATION:
+
+- All alternative recommendations must be verified against the complete creator database and feasible combination dataset.
+- When identifying the lowest-CPM creator, compare all individually affordable creators and select the actual creator with the lowest CPM.
+- When identifying the highest-engagement creator, compare all individually affordable creators and select the actual creator with the highest engagement rate.
+- Never label an alternative option as the best, highest, or lowest without verifying it against all relevant candidates.
+- Ensure that alternative recommendations follow their stated optimization criteria and do not contradict the database metrics.
+- Do not include alternative options based on unrelated campaign objectives unless they provide meaningful strategic value.
+- Avoid unnecessary decimal precision. Present engagement rates and CPM values using consistent, readable formatting.
+- Never present an over-budget creator as a recommended alternative or actionable campaign option.
+- If the database-wide lowest-CPM creator exceeds the campaign budget, identify the lowest-CPM affordable creator as the alternative recommendation. An over-budget creator may only be mentioned as a non-feasible benchmark, clearly separated from actionable recommendations.
             """
 
 
@@ -1433,7 +1633,7 @@ OUTPUT FORMAT RULES:
                 st.success("Marketing strategy generated successfully!")
 
                 st.subheader("AI-Generated Marketing Strategy")
-
+                st.caption("AI-generated insights based on your campaign inputs and creator database.")
                 st.markdown(response.text)
 
             except Exception as e:
